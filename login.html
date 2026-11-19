@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в аккаунт — PILLA AI</title>
+  <script src="assets/local-data.js"></script>
+  <script src="assets/appearance.js"></script>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/storefront.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/experience.css">
+  <script defer src="assets/storefront.js"></script>
+  <script defer src="assets/account.js"></script>
+</head>
+<body class="storefront" data-page="login">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header id="site-header"></header>
+  <main id="main"><section class="wrap section auth-layout">
+    <div class="auth-intro"><img src="assets/capsules/cover-pilla.webp" alt="" width="1567" height="1549"><h1>Войдите в PILLA AI<span class="period">.</span></h1><p>В аккаунте доступны корзина, избранное и сроки сохранённых подписок. Данные хранятся в этом браузере.</p></div>
+    <form class="panel auth-form" id="auth-form" method="post" aria-label="Вход в аккаунт">
+      <h2>Вход в аккаунт</h2>
+      
+      <label>Email<input name="email" type="email" autocomplete="username" maxlength="120" required></label>
+      <label>Пароль<input name="password" type="password" autocomplete="current-password" minlength="1" maxlength="128" required></label>
+      
+      <p id="auth-status" class="auth-status" role="alert" hidden></p>
+      <button type="submit" class="button button-primary" autocomplete="off" disabled>Войти</button>
+      <a id="auth-alternative" href="register.html">Нет аккаунта? Зарегистрироваться</a>
+    </form>
+  </section></main>
+  <footer id="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — PILLA AI</title>
+  <script src="assets/local-data.js"></script>
+  <script src="assets/appearance.js"></script>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/storefront.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/experience.css">
+  <script defer src="assets/storefront.js"></script>
+  <script defer src="assets/account.js"></script>
+</head>
+<body class="storefront" data-page="account">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header id="site-header"></header>
+  <main id="main">
+<section class="market-intro interior-hero account-hero">
+  <div class="wrap market-banner">
+    <div class="market-copy">
+      <nav class="breadcrumbs" aria-label="Путь"><a href="index.html">Главная</a><span> / </span><span>Личный кабинет</span></nav>
+      <h1>Добрый день, <span id="profile-name"></span><span class="period">!</span></h1>
+      <p id="profile-email"></p>
+      <div class="actions"><a class="button button-primary" href="catalog.html">Выбрать подписку</a><button class="button button-light" type="button" id="sign-out">Выйти</button></div>
+    </div>
+    <aside class="panel profile-inbox" aria-labelledby="inbox-title">
+      <div class="profile-inbox-head"><span class="tile-icon" data-icon="chat"></span><h2 id="inbox-title">Обращения в поддержку</h2><span class="subscription-count" id="account-ticket-count" aria-label="Всего обращений">0</span></div>
+      <div id="account-tickets"></div>
+      <a class="button button-light" href="support.html#support-title">Написать в поддержку</a>
+    </aside>
+  </div>
+</section>
+<section class="wrap section profile-dashboard">
+  <div class="dashboard-layout">
+    <section aria-labelledby="metrics-title">
+      <div class="section-header"><div><h2 id="metrics-title">Статистика</h2><p>По данным сохранённых заказов и избранного.</p></div></div>
+      <dl class="account-metrics" id="account-metrics"></dl>
+    </section>
+    <section aria-labelledby="orders-title">
+      <div class="section-header"><div><h2 id="orders-title">История покупок</h2><p>Откройте заказ, чтобы увидеть сроки и стоимость каждой позиции.</p></div></div>
+      <div id="orders"></div>
+    </section>
+  </div>
+  <section class="profile-subscriptions" aria-labelledby="subscriptions-title">
+    <div class="section-header"><div><h2 id="subscriptions-title">Мои подписки <span class="subscription-count" id="active-count">0</span></h2><p>Время до окончания активных подписок. Автопродление обновляет сроки в профиле без списания денег.</p></div></div>
+    <div id="subscriptions"></div>
+  </section>
+</section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

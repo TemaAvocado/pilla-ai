@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение подписок — PILLA AI</title>
+  <script src="assets/local-data.js"></script>
+  <script src="assets/appearance.js"></script>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/storefront.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/experience.css">
+  <script defer src="assets/storefront.js"></script>
+  <script defer src="assets/account.js"></script>
+</head>
+<body class="storefront" data-page="compare">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header id="site-header"></header>
+  <main id="main">
+<section class="market-intro">
+  <div class="wrap market-banner">
+    <div class="market-copy">
+      <nav class="breadcrumbs" aria-label="Путь"><a href="index.html">Главная</a><span> / </span><a href="catalog.html">Каталог</a><span> / </span><span>Сравнение</span></nav>
+      <h1>Сравнение<span class="period">.</span></h1>
+      <p>Поставьте рядом до трёх подписок. Сравните стоимость на месяц и год, входные материалы и возможности.</p>
+    </div>
+    <figure class="market-illustration comparison-scales" role="img" aria-label="Весы с логотипами ChatGPT и Claude на чашах">
+      <img class="market-illustration-art" src="assets/compare-scales.webp" alt="" width="1080" height="582">
+      <img class="scale-sign scale-sign-openai" src="assets/logos/openai.svg" alt="" width="76" height="76">
+      <img class="scale-sign scale-sign-claude" src="assets/logos/claude-color.svg" alt="" width="76" height="76">
+    </figure>
+  </div>
+</section>
+<section class="wrap section compare-section" aria-labelledby="compare-title"><div class="section-header"><div><h2 id="compare-title">Подписки рядом</h2><p>Позиции также можно добавлять из карточек в каталоге.</p></div><a class="button button-light" href="catalog.html">В каталог</a></div><div class="compare-controls panel"><form id="compare-form"><label for="compare-select">Добавить подписку<select id="compare-select" required></select></label><button class="button button-primary" type="submit">Добавить</button></form><p role="status" id="compare-count"></p></div><div id="compare-content"></div></section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

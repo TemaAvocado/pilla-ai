@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Хранилище PILLA AI</title></head>
+<body>
+<script>
+  const prefix = 'pilla-ai:';
+  const channel = 'pilla-local-storage';
+  function reply(data) { parent.postMessage({ channel, ...data }, '*'); }
+
+  addEventListener('message', event => {
+    if (event.source !== parent || event.origin !== 'null' || event.data?.channel !== channel) return;
+    const operation = event.data;
+    if (operation.type === 'read') {
+      try {
+        for (const [key, value] of Object.entries(operation.legacy ?? {})) {
+          if (key.startsWith(prefix) && typeof value === 'string' && localStorage.getItem(key) === null) localStorage.setItem(key, value);
+        }
+        const values = Object.fromEntries(Object.keys(localStorage).filter(key => key.startsWith(prefix)).map(key => [key, localStorage.getItem(key)]));
+        reply({ type: 'ready', values });
+      } catch {
+        // The parent falls back to storage allowed by the browser.
+      }
+    } else if (operation.type === 'write' && typeof operation.key === 'string' && operation.key.startsWith(prefix)) {
+      try {
+        if (operation.value === null) localStorage.removeItem(operation.key);
+        else if (typeof operation.value === 'string') localStorage.setItem(operation.key, operation.value);
+        reply({ type: 'written', id: operation.id, ok: true });
+      } catch {
+        let value = null;
+        try { value = localStorage.getItem(operation.key); } catch {}
+        reply({ type: 'written', id: operation.id, ok: false, value });
+      }
+    }
+  });
+
+  addEventListener('storage', event => {
+    if (event.key === null || event.key.startsWith(prefix)) {
+      reply({ type: 'changed', key: event.key, value: event.newValue, oldValue: event.oldValue });
+    }
+  });
+</script>
+</body>
+</html>

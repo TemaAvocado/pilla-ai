@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подберите нейросеть под свою задачу, сравните цены и возможности и соберите подписки в одну корзину.">
+  <title>PILLA AI — подберите ИИ под свою задачу</title>
+  <script src="assets/local-data.js"></script>
+  <script src="assets/appearance.js"></script>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/storefront.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/experience.css">
+  <script defer src="assets/storefront.js"></script>
+  <script defer src="assets/account.js"></script>
+</head>
+<body class="storefront front-page" data-page="home">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header id="site-header"></header>
+  <main id="main">
+    <section id="slide-intro" class="front-hero" aria-labelledby="hero-heading">
+      <div class="wrap front-hero-layout">
+        <div class="front-hero-copy">
+          <h1 id="hero-heading">Найдите ИИ <em>под вашу задачу</em></h1>
+          <p>Сравните возможности и цены сервисов. Выберите подходящий тариф и соберите подписки в одной корзине.</p>
+        </div>
+        <div class="front-stage">
+          <ul class="front-services front-services-left" aria-label="Подписки на месяц" data-hero-products="chatgpt claude midjourney"></ul>
+          <figure class="front-cover">
+            <img src="assets/capsules/pilla-turntable.webp" width="514" height="652" alt="Оранжево-серебряная капсула PILLA под небольшим наклоном над подставкой" fetchpriority="high">
+          </figure>
+          <ul class="front-services front-services-right" aria-label="Другие подписки на месяц" data-hero-products="gemini perplexity cursor"></ul>
+        </div>
+        <div class="front-actions">
+          <a class="button button-primary" href="catalog.html">Каталог</a>
+          <a class="button button-dark" href="about.html">О нас</a>
+        </div>
+        <ul class="front-extra front-extra-left" aria-label="Перед выбором подписки">
+          <li><strong>Поиск по возможностям</strong><p>Ищите по задаче, даже если не знаете названия сервиса. Например, введите «вектор» для графики или «синтез речи» для голосовой дорожки.</p></li>
+          <li>
+            <strong>Избранное для выбора</strong>
+            <p>Нажмите на сердечко рядом с тарифом, чтобы сохранить его. Например, соберите несколько сервисов для озвучки ролика и вернитесь к списку, когда будет готов текст.</p>
+            <p>Откройте «Избранное» через профиль или значок в шапке. Оттуда можно снова посмотреть возможности и цены, убрать лишние варианты и добавить выбранную подписку в корзину.</p>
+          </li>
+          <li><strong>Примеры запросов</strong><p>В каждой карточке есть пример и список материалов для старта. Возьмите готовую формулировку, подставьте свои данные и уточните желаемый результат.</p></li>
+        </ul>
+        <ul class="front-extra front-extra-right" aria-label="Управление подписками">
+          <li><strong>Гибкий срок</strong><p>На короткий проект можно выбрать месяц, а для регулярной работы — год. Срок задаётся отдельно для каждой подписки в заказе.</p></li>
+          <li>
+            <strong>Детали прошлых заказов</strong>
+            <p>В профиле у каждого заказа есть номер, дата и итоговая сумма. Откройте заказ, чтобы увидеть входившие в него сервисы, срок и стоимость каждой позиции.</p>
+            <p>Если вы возвращаетесь к похожему проекту, сверьтесь с прошлым заказом. Так проще вспомнить, какие подписки понадобились, на какой срок вы их брали и сколько они стоили.</p>
+          </li>
+          <li><strong>Помощь с подписками</strong><p>В разделе поддержки объясняем, как изменить срок в корзине, где посмотреть заказ и когда заканчивается подписка.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="slide-tasks" class="section front-tasks" aria-labelledby="tasks-title">
+      <div class="wrap">
+        <div class="section-header">
+          <div><h2 id="tasks-title">Что вы хотите сделать?</h2><p>Выберите задачу. Покажем три подходящих сервиса с ценами за месяц и год.</p></div>
+        </div>
+        <div id="front-directory" class="front-directory" role="group" aria-label="Задача для подбора"></div>
+        <div id="slide-products" class="front-selection">
+          <div class="front-selection-heading"><h3 id="front-results-title"></h3><p id="front-results-status" class="sr-only" role="status"></p></div>
+          <div class="product-grid front-results" id="front-results" aria-labelledby="front-results-title"></div>
+          <div class="front-more"><a id="front-more" class="button button-light" href="catalog.html">Смотреть больше ИИ</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="slide-collections" class="section front-workflow front-feature" aria-labelledby="workflow-title">
+      <div class="wrap front-spread">
+        <div class="front-lead">
+          <h2 id="workflow-title">От кадра<br>до ролика.</h2>
+          <p>Допустим, нужно сделать 15-секундный ролик о новом продукте. Разделите работу на три этапа: выберите первый кадр, оживите его и добавьте голос.</p>
+          <div class="front-workflow-art" aria-hidden="true">
+            <img src="assets/capsules/runway.webp" width="580" height="320" alt="" loading="lazy">
+            <img src="assets/capsules/kling.webp" width="580" height="320" alt="" loading="lazy">
+            <img src="assets/capsules/elevenlabs.webp" width="580" height="320" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="front-workflow-copy">
+          <ol class="front-steps">
+            <li><h3>Подготовьте сцену в <a href="product.html?id=runway">Runway</a></h3><p>Опишите продукт, освещение и фон. Например: «Предмет на тёмном столе, боковой свет, место для заголовка справа». Возьмите кадр с читаемым силуэтом.</p></li>
+            <li><h3>Добавьте движение в <a href="product.html?id=kling">Kling AI</a></h3><p>Загрузите кадр и задайте одно движение: «Плавный наезд на предмет, фон неподвижен». Проверьте, что форма продукта не меняется во время движения.</p></li>
+            <li><h3>Озвучьте ролик в <a href="product.html?id=elevenlabs">ElevenLabs</a></h3><p>Запишите две короткие фразы, проверьте произношение названия и выгрузите дорожку. В редакторе синхронизируйте её с моментом, когда продукт появляется в кадре.</p></li>
+          </ol>
+          <a class="front-text-link" href="collections.html#video">Посмотреть состав набора для видео</a>
+          <p class="front-aside-note">Если есть готовый кадр, начните с анимации. Для другого проекта можно взять <a href="collections.html#design">набор для дизайна</a> или <a href="collections.html#editor">набор для текста</a>.</p>
+          <p class="front-result"><strong>Что получится.</strong> Короткий ролик, исходный кадр и отдельная голосовая дорожка. Если понадобится другая озвучка, видеоряд можно использовать повторно.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section front-order front-feature" aria-labelledby="order-title">
+      <div class="wrap front-spread">
+        <div class="front-lead"><h2 id="order-title">Как проходит оплата</h2><p>На PILLA AI можно собрать заказ и проверить сумму. Оформление сохраняет заказ в браузере без списания денег и активации доступа у разработчика.</p><p>Например, при цене 1 590 ₽ за месяц двенадцать месяцев по отдельности стоят 19 080 ₽. Годовой тариф в каталоге стоит 15 900 ₽.</p><a class="button button-primary" href="catalog.html">Выбрать подписку</a></div>
+        <div class="front-order-copy">
+          <dl><div><dt>Выберите срок</dt><dd>Срок задаётся для каждой позиции: месяц или год. В каталоге год стоит как десять месяцев.</dd></div><div><dt>Проверьте итог</dt><dd>Войдите в аккаунт и откройте корзину. Если изменить срок или удалить позицию, сумма пересчитается сразу.</dd></div><div><dt>Сохраните заказ</dt><dd>Состав и итог появятся в личном кабинете. Там же можно посмотреть дату окончания и настроить локальный учёт продления.</dd></div></dl>
+          <a class="front-text-link" href="support.html">Помощь с подписками и корзиной</a>
+        </div>
+      </div>
+    </section>
+    <section id="using-ai" class="section front-using front-feature" aria-labelledby="using-title">
+      <div class="wrap front-spread">
+        <div class="front-lead"><h2 id="using-title">Как пользоваться ИИ</h2><p>Когда у вас есть доступ к выбранному сервису, откройте его и начните с небольшого запроса. Укажите исходник, задачу и формат, в котором хотите получить результат.</p><p>Для изображения опишите композицию, свет и размер кадра. Для текста добавьте пример стиля или образец структуры, которую нужно повторить.</p><a class="front-text-link" href="guide.html#formats">Найти пример для своей задачи</a></div>
+        <ol class="front-steps">
+          <li><h3>Дайте контекст</h3><p>Например, приложите заметки встречи и уточните, что сводка нужна команде проекта.</p></li>
+          <li><h3>Опишите результат</h3><p>«Сделай таблицу из трёх колонок: решение, ответственный, срок. Оставь поле пустым, если в заметках нет ответа».</p></li>
+          <li><h3>Проверьте и уточните</h3><p>Сверьте имена, числа и цитаты с исходником. Если ответ слишком длинный, попросите сократить его, сохранив решения и сроки.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

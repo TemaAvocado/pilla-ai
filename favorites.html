@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Избранное — PILLA AI</title>
+  <script src="assets/local-data.js"></script>
+  <script src="assets/appearance.js"></script>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/storefront.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/experience.css">
+  <script defer src="assets/storefront.js"></script>
+  <script defer src="assets/account.js"></script>
+</head>
+<body class="storefront" data-page="favorites">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header id="site-header"></header>
+  <main id="main">
+<section class="market-intro favorite-intro"><div class="wrap market-banner"><div class="market-copy"><nav class="breadcrumbs" aria-label="Путь"><a href="index.html">Главная</a><span> / </span><a href="catalog.html">Каталог</a><span> / </span><span>Избранное</span></nav><h1>Избранное<span class="period">.</span></h1><p>Сохранённые подписки, к которым удобно вернуться перед выбором.</p><a class="button button-light" href="catalog.html">Перейти в каталог</a></div><div class="market-stage" aria-hidden="true"><div class="market-orbit"></div><img src="assets/capsules/feature-midjourney.webp" alt="" width="1160" height="930"></div></div></section>
+<section class="wrap section market-list" aria-label="Избранные подписки">
+  <aside class="market-sidebar"><h2>Категории</h2><div id="category-filters" class="filters" aria-label="Категории"></div></aside>
+  <div class="market-results"><div class="catalog-controls"><label class="search-field"><span data-icon="search"></span><input id="catalog-search" type="search" placeholder="Поиск по избранному" aria-label="Поиск подписок"></label><label class="sort-field"><span class="sr-only">Сортировка</span><select id="catalog-sort"><option value="popular">По каталогу</option><option value="price-up">Сначала дешевле</option><option value="price-down">Сначала дороже</option><option value="name">По названию</option></select><span data-icon="chevron"></span></label></div><p id="result-count" class="result-count" role="status"></p><div id="catalog-products" class="product-grid"></div></div>
+</section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

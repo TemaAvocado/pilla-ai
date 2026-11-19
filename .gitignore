@@ -1,0 +1,29 @@
+# Локальные настройки и системные файлы
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Локальные инструменты
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Резервные копии и кэш Blender
+*.blend[0-9]*
+optix7cache.db*
+
+# Промежуточные рендеры и снимки для проверки
+/tools/.turntable-frames/
+/tools/.*.png
+/assets/capsule-card.png
+/assets/capsule-hero.png
+/assets/studio-cover.png
+/assets/chip-*.png
+/assets/feature-*.png
+/assets/compare-scales.png
+/assets/support-headset.png
+/images
+/references

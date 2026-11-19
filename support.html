@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ответы на вопросы о заказах и подписках">
+  <title>Поддержка — PILLA AI</title>
+  <script src="assets/local-data.js"></script>
+  <script src="assets/appearance.js"></script>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/storefront.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/experience.css">
+  <script defer src="assets/storefront.js"></script>
+  <script defer src="assets/account.js"></script>
+</head>
+<body class="storefront" data-page="support">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header id="site-header"></header>
+  <main id="main">
+<section class="market-intro">
+  <div class="wrap market-banner">
+    <div class="market-copy">
+      <nav class="breadcrumbs" aria-label="Путь"><a href="index.html">Главная</a><span> / </span><span>Поддержка</span></nav>
+      <h1>Поддержка<span class="period">.</span></h1>
+      <p>Инструкции по выбору подписки, изменению корзины и работе с сохранёнными заказами.</p>
+    </div>
+    <figure class="market-illustration">
+      <img class="market-illustration-art" src="assets/support-headset.webp" alt="Гарнитура с микрофоном и значок сообщения" width="1080" height="582">
+    </figure>
+  </div>
+</section>
+<section class="section wrap support-content">
+  <nav class="support-topics" aria-label="Темы поддержки"><a href="#support-choice"><span class="tile-icon" data-icon="search"></span><span><strong>Подписки и срок</strong><small>Тарифы, сравнение, наборы</small></span></a><a href="#support-orders"><span class="tile-icon" data-icon="bag"></span><span><strong>Корзина и заказы</strong><small>Состав заказа и история</small></span></a><a href="#support-title"><span class="tile-icon" data-icon="chat"></span><span><strong>Обращения</strong><small>Форма и сохранённые сообщения</small></span></a></nav>
+  <div class="support-grid">
+    <div>
+      <section class="faq" id="support-choice"><h2>Выбор подписки</h2>
+        <details><summary>Как найти сервис под мою задачу?</summary><p>Откройте <a href="catalog.html">каталог</a>, выберите категорию или введите название в поиск. В карточке сервиса есть пример задачи и описание возможностей.</p></details>
+        <details><summary>Как сравнить несколько подписок?</summary><p>Нажмите кнопку сравнения на двух или трёх карточках. В таблице появятся цены, функции и назначение каждого инструмента.</p></details>
+        <details><summary>Как выбрать срок?</summary><p>На странице сервиса доступны месяц и год. При смене периода стоимость пересчитывается. Годовой вариант соответствует цене десяти месяцев.</p></details>
+        <details><summary>Можно ли заказать один сервис из набора?</summary><p>Да. В разделе «Наборы» откройте нужную позицию в списке и добавьте её из карточки продукта.</p></details>
+      </section>
+      <section class="faq" id="support-orders"><h2>Корзина и заказы</h2>
+        <details><summary>Как изменить состав корзины?</summary><p>В корзине можно поменять срок каждой позиции или удалить её кнопкой с корзиной. Итоговая сумма обновится сразу.</p></details>
+        <details><summary>Где посмотреть сохранённый заказ?</summary><p>Откройте <a href="account.html">личный кабинет</a> в том же браузере. Нажмите на заказ, чтобы увидеть список подписок и сроки.</p></details>
+        <details><summary>Что будет с данными в другом браузере?</summary><p>Избранное, корзина, заказы и обращения хранятся в том браузере, где вы их сохранили. При очистке его данных они тоже удаляются.</p></details>
+        <details><summary>Когда списывается оплата?</summary><p>Кнопка оформления сохраняет заказ в браузере. Списания и активация доступа при этом не происходят.</p></details>
+      </section>
+    </div>
+    <section class="panel support-panel" aria-labelledby="support-title">
+      <span class="tile-icon" data-icon="chat"></span><h2 id="support-title">Сохранить обращение</h2>
+      <p>Опишите вопрос или проблему. Обращение будет доступно в личном кабинете.</p>
+      <form id="support-form"><label>Ваш email<input name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="120"></label><label>Сообщение<textarea name="message" rows="5" placeholder="Укажите сервис, номер заказа или шаг, на котором возник вопрос" required minlength="5" maxlength="1500"></textarea></label><button class="button button-primary" type="submit">Сохранить обращение</button><p id="support-status" class="form-status" role="status" hidden></p></form>
+    </section>
+  </div>
+</section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

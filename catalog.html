@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — PILLA AI</title>
+  <script src="assets/local-data.js"></script>
+  <script src="assets/appearance.js"></script>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/storefront.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/experience.css">
+  <script defer src="assets/storefront.js"></script>
+  <script defer src="assets/account.js"></script>
+</head>
+<body class="storefront" data-page="catalog">
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header id="site-header"></header>
+  <main id="main">
+<section class="catalog-intro market-intro">
+  <div class="wrap market-banner"><div class="market-copy"><nav class="breadcrumbs" aria-label="Путь"><a href="index.html">Главная</a><span> / </span><span>Каталог</span></nav><h1>Каталог<br> подписок<span class="period">.</span></h1><p>Найдите ИИ под конкретную задачу и сравните условия, прежде чем собрать заказ.</p><div id="catalog-stats" class="market-stats"></div></div>
+  <div class="market-stage" aria-hidden="true"><div class="market-orbit"></div><img src="assets/capsules/feature-chatgpt.webp" alt="" width="1160" height="930"></div></div>
+</section>
+<section class="wrap section market-list" id="catalog-list" aria-label="Выбор подписок">
+  <aside class="market-sidebar"><h2>Категории</h2><div id="category-filters" class="filters" aria-label="Категории"></div><div class="market-sidebar-note"><span data-icon="sliders"></span><h3>Сравнение тарифов</h3><p>Добавьте до трёх карточек, чтобы посмотреть возможности и цену рядом.</p><a href="compare.html">Открыть сравнение</a></div></aside>
+  <div class="market-results"><div class="catalog-controls"><label class="search-field"><span data-icon="search"></span><input id="catalog-search" type="search" placeholder="Поиск по названию или разработчику" aria-label="Поиск подписок"></label><label class="sort-field"><span class="sr-only">Сортировка</span><select id="catalog-sort"><option value="popular">Популярные</option><option value="price-up">Сначала дешевле</option><option value="price-down">Сначала дороже</option><option value="name">По названию</option></select><span data-icon="chevron"></span></label></div><p id="result-count" class="result-count" role="status"></p><div id="catalog-products" class="product-grid"></div></div>
+</section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

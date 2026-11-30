@@ -4,6 +4,7 @@ Thumbs.db
 Desktop.ini
 .idea/
 .vscode/
+podgruz
 
 # Локальные инструменты
 node_modules/
@@ -18,12 +19,15 @@ optix7cache.db*
 # Промежуточные рендеры и снимки для проверки
 /tools/.turntable-frames/
 /tools/.*.png
-/assets/capsule-card.png
-/assets/capsule-hero.png
-/assets/studio-cover.png
-/assets/chip-*.png
-/assets/feature-*.png
-/assets/compare-scales.png
-/assets/support-headset.png
+/frontend/assets/capsule-card.png
+/frontend/assets/capsule-hero.png
+/frontend/assets/studio-cover.png
+/frontend/assets/chip-*.png
+/frontend/assets/feature-*.png
+/frontend/assets/compare-scales.png
+/frontend/assets/support-headset.png
 /images
 /references
+
+# Локальная база данных Go-сервера
+/data/

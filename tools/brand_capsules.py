@@ -3,14 +3,13 @@
 from io import BytesIO
 from pathlib import Path
 import json
-import subprocess
 import sys
 
 from PIL import Image, ImageChops, ImageOps
 import resvg_py
 
 root = Path(__file__).resolve().parents[1]
-assets = root / 'assets'
+assets = root / 'frontend' / 'assets'
 target = assets / 'capsules'
 
 # Coordinates follow the cylindrical silver body in the two studio cameras.
@@ -22,13 +21,8 @@ feature_tones = {'chatgpt': 'peach', 'midjourney': 'lilac', 'cursor': 'mint'}
 
 
 def products():
-    code = """const fs = require('node:fs');
-const vm = require('node:vm');
-const source = fs.readFileSync('assets/catalog.js', 'utf8');
-console.log(vm.runInNewContext(source + '\\nJSON.stringify(products)'));
-"""
-    result = subprocess.check_output(['node', '-e', code], cwd=root, encoding='utf-8')
-    return json.loads(result)
+    source = (root / 'shared' / 'products.js').read_text(encoding='utf-8')
+    return json.loads(source.removeprefix('const products = ').strip().removesuffix(';'))
 
 
 def svg_mark(name):

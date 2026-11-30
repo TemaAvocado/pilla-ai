@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><title>Хранилище PILLA AI</title></head>
 <body>
 <script>
-  const prefix = 'pilla-ai:';
+  const keys = ['pilla-ai:theme', 'pilla-ai:comparison'];
   const channel = 'pilla-local-storage';
   function reply(data) { parent.postMessage({ channel, ...data }, '*'); }
 
@@ -13,14 +13,14 @@
     if (operation.type === 'read') {
       try {
         for (const [key, value] of Object.entries(operation.legacy ?? {})) {
-          if (key.startsWith(prefix) && typeof value === 'string' && localStorage.getItem(key) === null) localStorage.setItem(key, value);
+          if (keys.includes(key) && typeof value === 'string' && localStorage.getItem(key) === null) localStorage.setItem(key, value);
         }
-        const values = Object.fromEntries(Object.keys(localStorage).filter(key => key.startsWith(prefix)).map(key => [key, localStorage.getItem(key)]));
+        const values = Object.fromEntries(keys.filter(key => localStorage.getItem(key) !== null).map(key => [key, localStorage.getItem(key)]));
         reply({ type: 'ready', values });
       } catch {
         // The parent falls back to storage allowed by the browser.
       }
-    } else if (operation.type === 'write' && typeof operation.key === 'string' && operation.key.startsWith(prefix)) {
+    } else if (operation.type === 'write' && keys.includes(operation.key)) {
       try {
         if (operation.value === null) localStorage.removeItem(operation.key);
         else if (typeof operation.value === 'string') localStorage.setItem(operation.key, operation.value);
@@ -34,7 +34,7 @@
   });
 
   addEventListener('storage', event => {
-    if (event.key === null || event.key.startsWith(prefix)) {
+    if (event.key === null || keys.includes(event.key)) {
       reply({ type: 'changed', key: event.key, value: event.newValue, oldValue: event.oldValue });
     }
   });

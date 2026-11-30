@@ -1,5 +1,5 @@
 const pillaStorage = (() => {
-  const prefix = 'pilla-ai:';
+  const keys = ['pilla-ai:theme', 'pilla-ai:comparison'];
   const channel = 'pilla-local-storage';
   const values = new Map();
   const pending = new Map();
@@ -10,8 +10,8 @@ const pillaStorage = (() => {
 
   function existingData() {
     try {
-      return Object.fromEntries(Object.keys(localStorage)
-        .filter(key => key.startsWith(prefix) && key !== prefix + 'session')
+      return Object.fromEntries(keys
+        .filter(key => localStorage.getItem(key) !== null)
         .map(key => [key, localStorage.getItem(key)]));
     } catch {
       return {};
@@ -89,7 +89,7 @@ const pillaStorage = (() => {
   }
 
   window.addEventListener('storage', event => {
-    if (shared && event.isTrusted && (event.key === null || event.key.startsWith(prefix))) {
+    if (shared && event.isTrusted && (event.key === null || keys.includes(event.key))) {
       event.stopImmediatePropagation();
     }
   }, true);

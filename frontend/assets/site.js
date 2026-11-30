@@ -45,24 +45,18 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 }
 
-function loadValue(key, fallback) {
-  if ((key === 'commerce' || key === 'favorites') && !currentProfile()) return fallback;
+function loadComparison() {
   try {
-    const raw = pillaStorage.getItem(storageKeyFor(key));
-    return raw === null ? fallback : JSON.parse(raw);
+    const value = JSON.parse(pillaStorage.getItem(storeKey + 'comparison'));
+    return Array.isArray(value) ? value : [];
   } catch {
-    return fallback;
+    return [];
   }
 }
 
-function loadList(key) {
-  const value = loadValue(key, []);
-  return Array.isArray(value) ? value : [];
-}
-
-function saveValue(key, value) {
+function saveComparison(value) {
   try {
-    pillaStorage.setItem(storageKeyFor(key), JSON.stringify(value));
+    pillaStorage.setItem(storeKey + 'comparison', JSON.stringify(value));
     return true;
   } catch {
     notify('Браузер не разрешил сохранить данные.');
@@ -70,33 +64,8 @@ function saveValue(key, value) {
   }
 }
 
-function getCommerce() {
-  const state = loadValue('commerce', null);
-  return {
-    cart: Array.isArray(state?.cart)
-      ? state.cart.filter(line => productById.has(line?.id) && ['month', 'year'].includes(line.term))
-      : [],
-    orders: Array.isArray(state?.orders) ? state.orders : [],
-    renewals: state?.renewals && typeof state.renewals === 'object' && !Array.isArray(state.renewals) ? state.renewals : {}
-  };
-}
-
 function getCart() {
-  return getCommerce().cart;
-}
-
-function changeCommerce(update) {
-  const profile = currentProfile();
-  if (!profile) return Promise.resolve(null);
-  const apply = async () => {
-    if (currentProfile()?.id !== profile.id) return null;
-    const state = update(getCommerce());
-    if (!state || !saveValue('commerce', state)) return null;
-    if (await pillaStorage.flush()) return state;
-    notify('Браузер не разрешил сохранить данные.');
-    return null;
-  };
-  return withBrowserLock(storeKey + keyForProfile(profile.id, 'commerce'), apply);
+  return accountData?.cart ?? [];
 }
 
 function notify(message) {
@@ -198,7 +167,7 @@ function capsuleArt(product) {
 
 function favoriteButton(product) {
   return '<button class="icon-button favorite" type="button" data-favorite="' + product.id + '" aria-pressed="' +
-    loadList('favorites').includes(product.id) + '" title="Избранное" aria-label="Избранное: ' + product.name + '">' + icon('heart') + '</button>';
+    (accountData?.favorites ?? []).includes(product.id) + '" title="Избранное" aria-label="Избранное: ' + product.name + '">' + icon('heart') + '</button>';
 }
 
 function productCard(product, category = product.category, showAnnual = false) {
@@ -233,7 +202,7 @@ function initCatalog() {
 
   function render(withMotion = false) {
     const query = search.value.toLocaleLowerCase('ru').trim().split(/\s+/);
-    const favorites = loadList('favorites');
+    const favorites = accountData?.favorites ?? [];
     const available = products.filter(product => !favoritesOnly || favorites.includes(product.id));
     for (const button of buttons.querySelectorAll('button')) {
       const name = button.dataset.category;
@@ -337,27 +306,20 @@ function initProduct() {
   button.addEventListener('click', async () => {
     const term = chosenTerm();
     if (!requireProfile(productUrl(product) + '&term=' + term)) return;
-    let existing;
-    const state = await changeCommerce(current => {
-      existing = current.cart.find(line => line.id === id);
-      if (existing?.term === term) return null;
-      const cart = [...current.cart.filter(line => line.id !== id), { id, term }];
-      return { ...current, cart };
-    });
+    const existing = getCart().find(line => line.id === id);
     if (existing?.term === term) {
       location.href = 'cart.html';
       return;
     }
-    if (state) {
-      updateCartCount();
+    button.disabled = true;
+    if (await changeAccount('cart', 'PUT', { items: [{ id, term }] })) {
       updateChoice();
       notify(existing ? 'Срок подписки в корзине обновлён.' : product.name + ' в корзине.');
     }
+    button.disabled = false;
   });
   updateChoice();
-  window.addEventListener('storage', event => {
-    if (changedStorage(event, 'commerce')) updateChoice();
-  });
+  document.addEventListener('pilla:cart', updateChoice);
 }
 
 function cartLine(line) {
@@ -394,7 +356,7 @@ function initCart() {
       <div class="summary-meta savings-row" ${annualSavings(cart) ? '' : 'hidden'}><span>Экономия за год</span><strong id="cart-savings">${rubles(annualSavings(cart))}</strong></div>
       <div class="summary-row"><span>Итого</span><strong id="cart-total" role="status">${rubles(getTotal(cart))}</strong></div>
       <form id="checkout"><label>Электронная почта<input name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="120"></label>
-      <button type="submit" class="button button-primary">${icon('bag')} Сохранить заказ</button><p class="form-note">Заказ сохранится в этом браузере. Списания не будет.</p></form></section>`;
+      <button type="submit" class="button button-primary">${icon('bag')} Сохранить заказ</button><p class="form-note">Заказ появится в личном кабинете. Списания не будет.</p></form></section>`;
     container.querySelector('input[name="email"]').value = email;
   }
 
@@ -402,140 +364,144 @@ function initCart() {
     const id = event.target.dataset.term;
     if (!id) return;
     const term = event.target.value;
-    const state = await changeCommerce(current => current.cart.some(line => line.id === id)
-      ? { ...current, cart: current.cart.map(line => line.id === id ? { ...line, term } : line) }
-      : null);
-    if (!state) {
-      render();
-      return;
-    }
-    const price = container.querySelector('[data-line-price="' + id + '"]');
-    if (price) price.textContent = rubles(priceOf(productById.get(id), term));
-    if ($('#cart-total')) {
-      $('#cart-total').textContent = rubles(getTotal(state.cart));
-      const savings = annualSavings(state.cart);
-      $('.savings-row').hidden = !savings;
-      $('#cart-savings').textContent = rubles(savings);
-    }
+    await changeAccount('cart', 'PUT', { items: [{ id, term }] });
+    render();
+    container.querySelector('[data-term="' + id + '"]')?.focus();
   });
 
   container.addEventListener('click', async event => {
     const button = event.target.closest('[data-remove]');
     if (!button) return;
     const id = button.dataset.remove;
-    if (await changeCommerce(current => ({ ...current, cart: current.cart.filter(line => line.id !== id) }))) {
-      updateCartCount();
+    button.disabled = true;
+    if (await changeAccount('cart/' + id, 'DELETE')) {
       render();
       container.querySelector('[data-remove], .empty a')?.focus();
       notify('Подписка убрана из корзины.');
     }
+    button.disabled = false;
   });
 
   container.addEventListener('submit', async event => {
     event.preventDefault();
-    const form = new FormData(event.target);
-    const id = newLocalId().slice(0, 8).toUpperCase();
-    const submitted = await changeCommerce(state => {
-      const { cart, orders } = state;
-      if (!cart.length) return null;
-      const order = {
-        id,
-        email: form.get('email').trim(),
-        date: new Date().toISOString(),
-        total: getTotal(cart),
-        items: cart.map(line => {
-          const product = productById.get(line.id);
-          return { id: product.id, name: product.name, term: line.term, price: priceOf(product, line.term) };
-        })
-      };
-      return { ...state, cart: [], orders: [order, ...orders] };
-    });
-    if (submitted) {
-      location.href = 'account.html?order=' + id;
-    } else {
-      render();
-    }
+    const submit = event.target.querySelector('[type="submit"]');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    const email = new FormData(event.target).get('email');
+    const result = await changeAccount('orders', 'POST', { email, cart: getCart() });
+    if (result) location.href = 'account.html?order=' + encodeURIComponent(result.orderId);
+    else await syncAccount();
+    submit.disabled = false;
   });
 
-  window.addEventListener('storage', event => {
-    if (changedStorage(event, 'commerce')) render();
-  });
+  document.addEventListener('pilla:cart', render);
   render();
+  const repeated = params.get('repeat');
+  if (repeated === 'done') notify('Позиции из заказа добавлены по текущим ценам.');
+  if (repeated === 'partial') notify('В корзину добавлены только доступные тарифы из заказа.');
 }
 
-function initAccount() {
-  const state = getCommerce();
-  const orders = state.orders.filter(order => order && Array.isArray(order.items) && Number.isFinite(order.total) && !Number.isNaN(Date.parse(order.date)));
+function renderAccount(showOrderNotice = false) {
+  const { orders, subscriptions } = accountData;
   const current = params.get('order');
+  const opened = new Set([...$('#orders').querySelectorAll('details[open]')].map(row => row.dataset.orderId));
   const dateLabel = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
   $('#orders').innerHTML = orders.length ? '<div class="order-list">' + orders.map(order =>
-    '<details class="order"' + (order.id === current ? ' open' : '') + '><summary><div><strong>Заказ ' + escapeHTML(order.id) +
+    '<details class="order" data-order-id="' + escapeHTML(order.id) + '"' + (opened.has(order.id) || (showOrderNotice && order.id === current) ? ' open' : '') + '><summary><div><strong>Заказ ' + escapeHTML(order.id) +
     '</strong><time datetime="' + escapeHTML(order.date) + '">' + dateLabel.format(new Date(order.date)) +
     '</time></div><strong>' + rubles(order.total) + '</strong></summary><p class="order-data">' + escapeHTML(order.email) +
     '</p><ul>' + order.items.map(item => '<li>' + escapeHTML(item.name) + ' · ' +
-      (item.term === 'year' ? '1 год' : '1 месяц') + ' · ' + escapeHTML(rubles(item.price)) + '</li>').join('') +
-    '</ul></details>').join('') + '</div>' : emptyState('Заказов пока нет', 'Сохранённые заказы появятся здесь.');
-  const subscriptions = activeSubscriptions(state);
+      subscriptionPeriodLabel(item.term) + ' · ' + escapeHTML(rubles(item.price)) + '</li>').join('') +
+    '</ul><button class="button button-light order-repeat" type="button" data-repeat-order="' + escapeHTML(order.id) + '">' +
+    icon('bag') + 'Повторить заказ</button></details>').join('') + '</div>' : emptyState('Заказов пока нет', 'Сохранённые заказы появятся здесь.');
   renderAccountMetrics(orders, subscriptions.length);
-  renderSubscriptions(subscriptions);
-  if (current && orders.some(order => order.id === current)) notify('Заказ ' + current + ' сохранён.');
+  renderSubscriptionOverview();
+  renderAccountTickets();
+  if (showOrderNotice && orders.some(order => order.id === current)) notify('Заказ ' + current + ' сохранён.');
 }
 
 function initSupport() {
   const form = $('#support-form');
   const status = $('#support-status');
   const message = form.elements.message;
+  const submit = form.querySelector('[type="submit"]');
+  function fillEmail() { form.elements.email.value = currentProfile()?.email ?? ''; }
+  fillEmail();
   message.addEventListener('input', () => message.setCustomValidity(''));
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const data = new FormData(form);
-    if (data.get('message').trim().length < 5) {
+    if (submit.disabled) return;
+    const data = Object.fromEntries(new FormData(form));
+    if (data.message.trim().length < 5) {
       message.setCustomValidity('Введите хотя бы 5 символов без учёта пробелов по краям.');
       message.reportValidity();
       return;
     }
-    const id = newLocalId().slice(0, 8).toUpperCase();
-    const ticket = { id, email: data.get('email').trim(), message: data.get('message').trim(), date: new Date().toISOString() };
-    if (saveValue('tickets', [ticket, ...loadList('tickets')])) {
+    submit.disabled = true;
+    status.hidden = true;
+    try {
+      const profileId = accountData ? currentProfile()?.id ?? 0 : undefined;
+      const { id, guest } = await apiRequest('tickets', 'POST', data, profileId);
       form.reset();
-      status.textContent = 'Обращение ' + id + ' сохранено в этом браузере.';
+      fillEmail();
+      status.textContent = 'Обращение ' + id + ' сохранено.' + (guest
+        ? ' Войдите с указанным email в этом браузере, чтобы увидеть его в личном кабинете.' : '');
+      if (!guest) accountChannel?.postMessage('changed');
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      submit.disabled = false;
       status.hidden = false;
     }
   });
 }
 
-document.addEventListener('click', event => {
+function updateFavoriteButtons() {
+  document.querySelectorAll('[data-favorite]').forEach(button => {
+    button.setAttribute('aria-pressed', String(accountData.favorites.includes(button.dataset.favorite)));
+  });
+  document.dispatchEvent(new Event('pilla:favorites'));
+  updateComparisonUI();
+}
+
+document.addEventListener('click', async event => {
   const button = event.target.closest('[data-favorite]');
-  if (!button) return;
+  if (!button || button.disabled) return;
   if (!requireProfile()) return;
   const id = button.dataset.favorite;
-  const favorites = loadList('favorites');
-  const added = !favorites.includes(id);
-  const next = added ? [...favorites, id] : favorites.filter(item => item !== id);
-  if (saveValue('favorites', next)) {
-    button.setAttribute('aria-pressed', String(added));
-    document.dispatchEvent(new Event('pilla:favorites'));
+  const added = !accountData.favorites.includes(id);
+  button.disabled = true;
+  if (await changeAccount('favorites/' + id, 'PUT', { saved: added })) {
+    updateFavoriteButtons();
     notify(added ? 'Подписка добавлена в избранное.' : 'Подписка убрана из избранного.');
   }
+  button.disabled = false;
 });
 
-window.addEventListener('storage', event => {
-  if (changedStorage(event, 'commerce')) {
-    updateCartCount();
-    if (page === 'account' && currentProfile()) initAccount();
-  }
-  if (changedStorage(event, 'favorites')) {
-    const favorites = loadList('favorites');
-    document.querySelectorAll('[data-favorite]').forEach(button => {
-      button.setAttribute('aria-pressed', String(favorites.includes(button.dataset.favorite)));
-    });
-    document.dispatchEvent(new Event('pilla:favorites'));
-    if (page === 'account' && currentProfile()) initAccount();
-  }
-});
+function syncAccount() {
+  return refreshAccount(previous => {
+    if (previous?.profile?.id !== currentProfile()?.id) {
+      if (protectedPages.has(page) && !currentProfile()) location.replace(authUrl());
+      else location.reload();
+      return;
+    }
+    if (JSON.stringify(previous?.cart) !== JSON.stringify(getCart())) {
+      updateCartCount();
+      document.dispatchEvent(new Event('pilla:cart'));
+    }
+    if (previous?.favorites.join() !== accountData.favorites.join()) updateFavoriteButtons();
+    if (page === 'account' && currentProfile() && JSON.stringify(previous) !== JSON.stringify(accountData)) renderAccount();
+  }).catch(() => {});
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
-  await pillaStorage.ready();
+  await Promise.all([pillaStorage.ready(), refreshAccount().catch(() => {})]);
+  if (protectedPages.has(page) && !accountData) {
+    mountShell();
+    $('#main').innerHTML = '<div class="wrap section"><h1>Не удалось загрузить данные</h1><button class="button button-light" type="button" id="retry">Обновить страницу</button></div>';
+    $('#retry').addEventListener('click', () => location.reload());
+    return;
+  }
   if (protectedPages.has(page) && !currentProfile()) {
     location.replace(authUrl());
     return;
@@ -547,11 +513,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   const init = {
     home: initHome, catalog: initCatalog, favorites: initCatalog, product: initProduct,
-    cart: initCart, account: () => { mountProfileControls(); initAccount(); }, support: initSupport,
+    cart: initCart, account: () => { mountProfileControls(); renderAccount(true); }, support: initSupport,
     login: initAuth, register: initAuth,
     compare: initCompare, collections: initCollections, guide: initGuide
   };
   init[page]?.();
+  updateComparisonUI();
   mountScrollMotion();
+  accountChannel?.addEventListener('message', syncAccount);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncAccount();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) syncAccount();
+  });
 });
 

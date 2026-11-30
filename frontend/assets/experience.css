@@ -199,6 +199,86 @@
 .renew-switch[aria-pressed=true] span{background:#a85d44}
 .renew-switch[aria-pressed=true] span::before{left:13px;background:#ffdec7}
 
+.renewal-planner {
+  gap: clamp(16px, 3vw, 32px);
+  margin-bottom: clamp(28px, 5vw, 63px);
+}
+.renewal-planner > .panel {
+  display: grid;
+  block-size: 28rem;
+  padding: clamp(14px, 3vw, 24px);
+}
+.renewal-planner h2 {font-size: clamp(1.25rem, 2.5vw, 1.6rem)}
+.renewal-calendar {grid-template-rows: auto auto minmax(0, 1fr)}
+.calendar-content, .forecast-events {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.calendar-navigation {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 4px;
+  align-items: center;
+  margin: 10px 0;
+  text-align: center;
+}
+.calendar-navigation h3 {font-size: 1rem}
+.calendar-navigation h3::first-letter {text-transform: uppercase}
+.calendar-navigation .icon-button {font-size: 1.45rem; line-height: 1; border-color: var(--line)}
+.calendar-navigation .icon-button:disabled {opacity: .5; background: transparent; color: var(--muted)}
+.calendar-weekdays, .calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 7px);
+  text-align: center;
+}
+.calendar-weekdays {margin-bottom: 6px; color: var(--muted); font-size: .72rem}
+.calendar-days {margin: 0 0 14px; padding: 0; list-style: none}
+.calendar-day {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-day:first-child {grid-column-start: var(--first-day)}
+.calendar-day[aria-current=date] {border-color: var(--accent-text)}
+.calendar-day.has-events {background: var(--surface-warm); color: var(--accent-text); font-weight: 800}
+.spending-forecast {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+.forecast-total {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.planner-note {margin: 8px 0; color: var(--muted); font-size: .86rem}
+.renewal-events {margin: 12px 0 0; padding: 0; list-style: none}
+.renewal-events li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: .86rem;
+}
+.renewal-events time {min-width: 5ch; white-space: nowrap}
+.renewal-events strong {overflow-wrap: anywhere}
+.renewal-events small {display: block; color: var(--muted)}
+.renewal-events b {white-space: nowrap}
+.renewal-reminders {margin-bottom: 10px; padding: 9px 11px; background: var(--surface-warm); border-radius: 9px}
+.renewal-reminders h3 {font-size: .9rem}
+.renewal-reminders ul {margin: 4px 0 0; padding: 0; list-style: none}
+.renewal-reminders li {display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; font-size: .82rem}
+.renewal-reminders li + li {margin-top: 4px}
+.renewal-reminder-soon span {color: var(--accent-text); font-weight: 800}
+.order-repeat {margin-top: 12px}
+
 html[data-theme=light]{
   color-scheme:light;
   --ink:#252127;--muted:#565059;--background:#f1eef0;--line:#d8d0d6;

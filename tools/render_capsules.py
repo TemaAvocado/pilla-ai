@@ -163,7 +163,7 @@ def render_assets():
     try:
         scene.render.resolution_x=1040
         scene.render.resolution_y=820
-        scene.render.filepath='//../assets/capsule-hero.png'
+        scene.render.filepath='//../frontend/assets/capsule-hero.png'
         bpy.ops.wm.save_as_mainfile(filepath=str(root/'tools'/'pilla-studio.blend'), compress=True, relative_remap=False)
         bpy.ops.render.render(write_still=True)
 
@@ -176,7 +176,7 @@ def render_assets():
         point_at(camera,(0,0,0))
         scene.render.resolution_x=620
         scene.render.resolution_y=340
-        scene.render.filepath=str(root/'assets'/'capsule-card.png')
+        scene.render.filepath=str(root/'frontend'/'assets'/'capsule-card.png')
         bpy.ops.render.render(write_still=True)
     except Exception:
         (root/'tools'/'render-error.txt').write_text(traceback.format_exc(),encoding='utf-8')

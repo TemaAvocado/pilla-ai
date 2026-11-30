@@ -21,7 +21,7 @@ crop = (
     min(frames[0].height, max(box[3] for box in bounds) + 9),
 )
 frames = [frame.crop(crop) for frame in frames]
-artwork = root / 'assets' / 'capsules'
+artwork = root / 'frontend' / 'assets' / 'capsules'
 frames[0].save(
     artwork / 'pilla-turntable.webp',
     save_all=True,

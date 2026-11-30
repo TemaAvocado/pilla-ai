@@ -98,7 +98,7 @@ let comparisonOverride = page === 'compare'
   : null;
 
 function compareIds() {
-  return [...new Set(comparisonOverride ?? loadList('comparison'))].filter(id => productById.has(id)).slice(0, 3);
+  return [...new Set(comparisonOverride ?? loadComparison())].filter(id => productById.has(id)).slice(0, 3);
 }
 
 function compareButton(product) {
@@ -108,7 +108,7 @@ function compareButton(product) {
 }
 
 function setComparison(ids) {
-  if (!saveValue('comparison', ids)) return;
+  if (!saveComparison(ids)) return;
   if (comparisonOverride) {
     comparisonOverride = null;
     try {
@@ -253,25 +253,21 @@ function initCollections() {
 
   list.addEventListener('click', async event => {
     const button = event.target.closest('[data-bundle]');
-    if (!button) return;
+    if (!button || button.disabled) return;
     if (!requireProfile()) return;
     const collection = collections.find(item => item.id === button.dataset.bundle);
     if (collection.items.every(id => getCart().some(line => line.id === id))) {
       location.href = 'cart.html';
       return;
     }
-    const updated = await changeCommerce(current => {
-      const cart = [...current.cart];
-      for (const id of collection.items) {
-        if (!cart.some(line => line.id === id)) cart.push({ id, term: 'month' });
-      }
-      return { ...current, cart };
-    });
+    button.disabled = true;
+    const items = collection.items.map(id => ({ id, term: 'month' }));
+    const updated = await changeAccount('cart', 'PUT', { items, keepExisting: true });
     if (updated) {
-      updateCartCount();
       refreshBundles();
       notify('Набор «' + collection.title + '» в корзине.');
     }
+    button.disabled = false;
   });
 
   function refreshBundles() {
@@ -283,9 +279,7 @@ function initCollections() {
     }
   }
   refreshBundles();
-  window.addEventListener('storage', event => {
-    if (changedStorage(event, 'commerce')) refreshBundles();
-  });
+  document.addEventListener('pilla:cart', refreshBundles);
   const anchor = location.hash.slice(1);
   if (collections.some(collection => collection.id === anchor)) document.getElementById(anchor).scrollIntoView();
 }
@@ -297,10 +291,6 @@ function initGuide() {
     '.</p><p><strong>Пример запроса:</strong> ' + info.example + '</p><a href="' + categoryUrl(info) + '">Смотреть подписки</a></details>').join('');
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-  await pillaStorage.ready();
-  updateComparisonUI();
-});
 window.addEventListener('storage', event => {
   if (event.key === storeKey + 'comparison' || event.key === null) updateComparisonUI();
 });

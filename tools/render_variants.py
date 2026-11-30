@@ -65,7 +65,7 @@ def renders(kinds=('feature', 'chip')):
             tint('peach')
             scene.render.resolution_x, scene.render.resolution_y = 2240, 1796
             scene.cycles.samples = 40
-            scene.render.filepath = str(root / 'assets' / 'studio-cover.png')
+            scene.render.filepath = str(root / 'frontend' / 'assets' / 'studio-cover.png')
             bpy.ops.render.render(write_still=True)
         for kind, tones in [('feature', ['peach', 'lilac', 'mint']), ('chip', list(palettes))]:
             if kind not in kinds:
@@ -73,7 +73,7 @@ def renders(kinds=('feature', 'chip')):
             frame(kind)
             for tone in tones:
                 tint(tone)
-                scene.render.filepath = str(root / 'assets' / f'{kind}-{tone}.png')
+                scene.render.filepath = str(root / 'frontend' / 'assets' / f'{kind}-{tone}.png')
                 bpy.ops.render.render(write_still=True)
     finally:
         bpy.ops.wm.open_mainfile(filepath=str(root / 'tools' / 'pilla-studio.blend'))

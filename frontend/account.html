@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/storefront.css">
+  <script defer src="../shared/products.js"></script>
   <script defer src="assets/catalog.js"></script>
   <script defer src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/experience.css">
@@ -35,6 +36,28 @@
   </div>
 </section>
 <section class="wrap section profile-dashboard">
+  <div class="dashboard-layout renewal-planner">
+    <section class="panel renewal-calendar" aria-labelledby="calendar-title">
+      <h2 id="calendar-title">Календарь продлений</h2>
+      <div class="calendar-navigation">
+        <button class="icon-button" type="button" id="calendar-prev" aria-label="Предыдущий месяц"><span aria-hidden="true">‹</span></button>
+        <h3 id="calendar-month" aria-live="polite"></h3>
+        <button class="icon-button" type="button" id="calendar-next" aria-label="Следующий месяц"><span aria-hidden="true">›</span></button>
+      </div>
+      <div class="calendar-content" role="region" aria-label="Дни и события месяца" tabindex="0">
+        <div id="renewal-reminders" class="renewal-reminders" hidden></div>
+        <div class="calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+        <ol class="calendar-days" id="calendar-days" aria-labelledby="calendar-month"></ol>
+        <div id="calendar-agenda"></div>
+      </div>
+    </section>
+    <section class="panel spending-forecast" aria-labelledby="forecast-title">
+      <h2 id="forecast-title">Прогноз на 30 дней</h2>
+      <p id="forecast-total" class="forecast-total" role="status"></p>
+      <p class="planner-note">Учитываются подписки с автопродлением. Суммы взяты из сохранённых заказов.</p>
+      <div id="forecast-events" class="forecast-events" role="region" aria-label="Список продлений" tabindex="0"></div>
+    </section>
+  </div>
   <div class="dashboard-layout">
     <section aria-labelledby="metrics-title">
       <div class="section-header"><div><h2 id="metrics-title">Статистика</h2><p>По данным сохранённых заказов и избранного.</p></div></div>

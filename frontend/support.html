@@ -10,6 +10,7 @@
   <link rel="icon" href="assets/mark.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/storefront.css">
+  <script defer src="../shared/products.js"></script>
   <script defer src="assets/catalog.js"></script>
   <script defer src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/experience.css">
@@ -44,14 +45,14 @@
       </section>
       <section class="faq" id="support-orders"><h2>Корзина и заказы</h2>
         <details><summary>Как изменить состав корзины?</summary><p>В корзине можно поменять срок каждой позиции или удалить её кнопкой с корзиной. Итоговая сумма обновится сразу.</p></details>
-        <details><summary>Где посмотреть сохранённый заказ?</summary><p>Откройте <a href="account.html">личный кабинет</a> в том же браузере. Нажмите на заказ, чтобы увидеть список подписок и сроки.</p></details>
-        <details><summary>Что будет с данными в другом браузере?</summary><p>Избранное, корзина, заказы и обращения хранятся в том браузере, где вы их сохранили. При очистке его данных они тоже удаляются.</p></details>
-        <details><summary>Когда списывается оплата?</summary><p>Кнопка оформления сохраняет заказ в браузере. Списания и активация доступа при этом не происходят.</p></details>
+        <details><summary>Где посмотреть сохранённый заказ?</summary><p>Откройте <a href="account.html">личный кабинет</a>. Нажмите на заказ, чтобы увидеть список подписок и сроки.</p></details>
+        <details><summary>Что будет с данными в другом браузере?</summary><p>Войдите в тот же аккаунт, чтобы открыть своё избранное, корзину, заказы и обращения.</p></details>
+        <details><summary>Когда списывается оплата?</summary><p>Кнопка оформления сохраняет заказ в личном кабинете без списания и активации доступа.</p></details>
       </section>
     </div>
     <section class="panel support-panel" aria-labelledby="support-title">
       <span class="tile-icon" data-icon="chat"></span><h2 id="support-title">Сохранить обращение</h2>
-      <p>Опишите вопрос или проблему. Обращение будет доступно в личном кабинете.</p>
+      <p>Опишите вопрос или проблему. Если вы ещё не вошли, используйте email своего аккаунта.</p>
       <form id="support-form"><label>Ваш email<input name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="120"></label><label>Сообщение<textarea name="message" rows="5" placeholder="Укажите сервис, номер заказа или шаг, на котором возник вопрос" required minlength="5" maxlength="1500"></textarea></label><button class="button button-primary" type="submit">Сохранить обращение</button><p id="support-status" class="form-status" role="status" hidden></p></form>
     </section>
   </div>

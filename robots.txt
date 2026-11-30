@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /pilla-ai/
+
+Disallow: /pilla-ai/account.html
+Disallow: /pilla-ai/cart.html
+Disallow: /pilla-ai/favorites.html
+Disallow: /pilla-ai/login.html
+Disallow: /pilla-ai/register.html
+
+Sitemap: https://temaavocado.github.io/pilla-ai/sitemap.xml
